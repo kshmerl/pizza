@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizza Store Orders</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #d62828;
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    main {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #d62828;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+    }
+    .toppings label {
+      font-weight: normal;
+      display: block;
+    }
+    button {
+      margin-top: 1.5rem;
+      background: #d62828;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    #summary {
+      margin-top: 1.5rem;
+      background: #f1f1f1;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍕 Simple Pizza Store</h1>
+  <p>Order your pizza online</p>
+</header>
+
+<main>
+  <h2>Pizza Order Form</h2>
+
+  <form onsubmit="return placeOrder()">
+
+    <label>Customer Name</label>
+    <input type="text" id="customerName" required />
+
+    <label>Pizza Size</label>
+    <select id="size">
+      <option value="Small">Small</option>
+      <option value="Medium">Medium</option>
+      <option value="Large">Large</option>
+    </select>
+
+    <label>Crust Type</label>
+    <select id="crust">
+      <option>Regular</option>
+      <option>Thin</option>
+      <option>Thick</option>
+    </select>
+
+    <label>Toppings</label>
+    <div class="toppings">
+      <label><input type="checkbox" value="Cheese" /> Extra Cheese</label>
+      <label><input type="checkbox" value="Mushrooms" /> Mushrooms</label>
+      <label><input type="checkbox" value="Olives" /> Olives</label>
+      <label><input type="checkbox" value="Onions" /> Onions</label>
+    </div>
+
+    <label>Quantity</label>
+    <input type="number" id="quantity" min="1" value="1" />
+
+    <button type="submit">Place Order</button>
+  </form>
+
+  <div id="summary"></div>
+</main>
+
+<script>
+  function placeOrder() {
+    const name = document.getElementById('customerName').value;
+    const size = document.getElementById('size').value;
+    const crust = document.getElementById('crust').value;
+    const quantity = document.getElementById('quantity').value;
+
+    const toppings = [];
+    document.querySelectorAll('.toppings input:checked').forEach(t => {
+      toppings.push(t.value);
+    });
+
+    document.getElementById('summary').innerHTML = `
+      <h3>Order Summary</h3>
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Size:</strong> ${size}</p>
+      <p><strong>Crust:</strong> ${crust}</p>
+      <p><strong>Toppings:</strong> ${toppings.length ? toppings.join(', ') : 'None'}</p>
+      <p><strong>Quantity:</strong> ${quantity}</p>
+      <p>🍕 Thank you for your order!</p>
+    `;
+
+    return false; // prevent page refresh
+  }
+</script>
+
+</body>
+</html>
